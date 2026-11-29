@@ -26,6 +26,9 @@ DISABLED_AGENTS = {
     "LetsBonkTokenInfoAgent",
     "PumpfunTokenAgent",
     "EvmTokenInfoAgent",
+    "AskHeuristAgent",
+    "CaesarResearchAgent",
+    "WanVideoGenAgent",
 }
 
 

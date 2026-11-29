@@ -72,6 +72,9 @@ DISABLED_AGENTS = {
     "BitquerySolanaTokenInfoAgent",
     "PumpFunTokenAgent",
     "EvmTokenInfoAgent",
+    "AskHeuristAgent",
+    "CaesarResearchAgent",
+    "WanVideoGenAgent",
 }
 SLACK_WEBHOOK_URL = os.getenv("SLACK_WEBHOOK_URL")
 

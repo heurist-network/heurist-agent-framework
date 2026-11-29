@@ -35,8 +35,9 @@ class CaesarResearchAgent(MeshAgent):
                 "description": "Advanced research agent using Caesar AI to find and analyze academic papers, articles, and authoritative sources.",
                 "external_apis": ["Caesar"],
                 "tags": ["Research", "Academic"],
+                "hidden": True,
                 "verified": True,
-                "recommended": True,
+                "recommended": False,
                 "image_url": "https://raw.githubusercontent.com/heurist-network/heurist-agent-framework/refs/heads/main/mesh/images/Caesar.png",
                 "examples": [
                     "What is Heurist Mesh?",

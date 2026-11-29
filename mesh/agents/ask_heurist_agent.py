@@ -36,6 +36,7 @@ class AskHeuristAgent(MeshAgent):
                 "description": "Crypto Q&A and research agent for traders. Ask questions about token analysis, market trends, trading strategies, macro news, and get in-depth analysis. Website: https://ask.heurist.ai",
                 "external_apis": ["Ask Heurist"],
                 "tags": ["Research", "Trading"],
+                "hidden": True,
                 "image_url": "https://raw.githubusercontent.com/heurist-network/heurist-agent-framework/refs/heads/main/mesh/images/AskHeurist.png",
                 "examples": [
                     "What is the current price of Bitcoin?",
@@ -44,7 +45,7 @@ class AskHeuristAgent(MeshAgent):
                     "Should I buy ETH right now? (deep mode)",
                 ],
                 "verified": True,
-                "recommended": True,
+                "recommended": False,
                 "credits": {"default": 10, "ask_heurist": 10, "check_job_status": 0.1},
                 "x402_config": {
                     "enabled": True,
