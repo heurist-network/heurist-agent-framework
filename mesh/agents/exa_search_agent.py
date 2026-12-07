@@ -301,7 +301,7 @@ class ExaSearchAgent(MeshAgent):
                     {
                         "title": result.get("title", "N/A"),
                         "url": result.get("url", "N/A"),
-                        "published_date": result.get("published_date", "N/A"),
+                        "published_date": result.get("publishedDate", "N/A"),
                         "text": result.get("text", ""),
                     }
                 )
@@ -336,7 +336,7 @@ class ExaSearchAgent(MeshAgent):
                 "answer": response.get("answer", "No direct answer available"),
                 "sources": [
                     {"title": source.get("title", "N/A"), "url": source.get("url", "N/A")}
-                    for source in response.get("sources", [])
+                    for source in response.get("citations", [])
                 ],
             }
 
