@@ -7,6 +7,7 @@ from typing import Any, Dict, Optional
 from dotenv import load_dotenv
 from mcp import ClientSession
 from mcp.client.sse import sse_client
+from mcp.client.streamable_http import streamablehttp_client
 
 load_dotenv()  # load environment variables from .env
 
@@ -42,6 +43,25 @@ class MCPClient:
 
         return self.available_tools
 
+    async def connect_to_streamable_http_server(self, server_url: str, headers: Dict[str, str] = None):
+        """Connect to an MCP server running with Streamable HTTP transport"""
+        # Store the context managers so they stay alive
+        self._streams_context = streamablehttp_client(url=server_url, headers=headers)
+        streams = await self._streams_context.__aenter__()
+
+        # streamablehttp_client also yields a get_session_id callback, which ClientSession does not take
+        self._session_context = ClientSession(streams[0], streams[1])
+        self.session: ClientSession = await self._session_context.__aenter__()
+
+        # Initialize
+        await self.session.initialize()
+
+        # List available tools
+        response = await self.session.list_tools()
+        self.available_tools = response.tools
+
+        return self.available_tools
+
     async def cleanup(self):
         """Properly clean up the session and streams"""
         if self._session_context:
@@ -52,7 +72,9 @@ class MCPClient:
     async def call_tool(self, tool_name: str, parameters: Dict[str, Any] = None):
         """Call a specific tool by name with the given parameters"""
         if not self.session:
-            raise RuntimeError("MCP session not initialized. Call connect_to_sse_server first.")
+            raise RuntimeError(
+                "MCP session not initialized. Call connect_to_sse_server or connect_to_streamable_http_server first."
+            )
 
         if not parameters:
             parameters = {}
