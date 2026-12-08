@@ -15,7 +15,7 @@ dependencies = [
     "flask==3.1.0",
     "flask[async]==3.1.0",
     "loguru==0.7.3",
-    "mcp==1.6.0",
+    "mcp==1.9.4", # >=1.8 for the Streamable HTTP client transport in core/clients/mcp_client.py
     "openai==1.71.0",
     "pre-commit==3.6.0",
     "prompt-toolkit==3.0.0",
