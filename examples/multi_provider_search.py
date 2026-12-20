@@ -35,6 +35,8 @@ async def main():
         )
         if os.environ.get("FIRECRAWL_API_KEY")
         else None,
+        # You.com search client (uses YDC_API_KEY if set, otherwise the keyless You.com MCP endpoint)
+        "youcom": SearchClient(client_type="youcom", api_key=os.environ.get("YDC_API_KEY", ""), rate_limit=0),
         # DuckDuckGo search client (no API key required - always available)
         "duckduckgo": SearchClient(client_type="duckduckgo", rate_limit=0),
     }

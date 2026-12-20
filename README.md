@@ -173,7 +173,7 @@ Workflows provide higher-level reasoning patterns:
 
 #### External Clients
 
-- **SearchClient**: Unified client for web search (Firecrawl/Exa)
+- **SearchClient**: Unified client for web search (Firecrawl/Exa/DuckDuckGo/You.com)
 - **MCPClient**: Client for MCP Protocol for local or remote servers.
 
 ### Agent Usage and Development Guide
