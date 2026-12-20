@@ -1,0 +1,443 @@
+metadata:
+  agent: LayerHopSwapAgent
+  test_file: layerhop_swap_agent.py
+  timestamp: '2026-12-20T01:17:41.789477'
+  total_tests: 4
+  passed: 4
+  failed: 0
+results:
+  supported_chains_test:
+    input:
+      tool: get_supported_chains
+      tool_arguments: {}
+    output:
+      data:
+        status: success
+        data:
+          count: 70
+          chains:
+          - slug: ethereum
+            name: Ethereum
+            native_symbol: ETH
+            vm: evm
+          - slug: base
+            name: Base
+            native_symbol: ETH
+            vm: evm
+          - slug: arbitrum
+            name: Arbitrum
+            native_symbol: ETH
+            vm: evm
+          - slug: solana
+            name: Solana
+            native_symbol: SOL
+            vm: svm
+          - slug: bsc
+            name: BNB Chain
+            native_symbol: BNB
+            vm: evm
+          - slug: optimism
+            name: Optimism
+            native_symbol: ETH
+            vm: evm
+          - slug: polygon
+            name: Polygon
+            native_symbol: POL
+            vm: evm
+          - slug: avalanche
+            name: Avalanche
+            native_symbol: AVAX
+            vm: evm
+          - slug: berachain
+            name: Berachain
+            native_symbol: BERA
+            vm: evm
+          - slug: hyperevm
+            name: HyperEVM
+            native_symbol: HYPE
+            vm: evm
+          - slug: sonic
+            name: Sonic
+            native_symbol: S
+            vm: evm
+          - slug: 0g-mainnet
+            name: 0G Mainnet
+            native_symbol: 0G
+            vm: evm
+          - slug: abstract
+            name: Abstract
+            native_symbol: ETH
+            vm: evm
+          - slug: apechain
+            name: ApeChain
+            native_symbol: APE
+            vm: evm
+          - slug: arbitrum-nova
+            name: Arbitrum Nova
+            native_symbol: ETH
+            vm: evm
+          - slug: arc
+            name: Arc
+            native_symbol: USDC
+            vm: evm
+          - slug: blast
+            name: Blast
+            native_symbol: ETH
+            vm: evm
+          - slug: bob
+            name: BOB
+            native_symbol: ETH
+            vm: evm
+          - slug: boba
+            name: Boba Network
+            native_symbol: ETH
+            vm: evm
+          - slug: celo
+            name: Celo
+            native_symbol: CELO
+            vm: evm
+          - slug: cronos
+            name: Cronos
+            native_symbol: CRO
+            vm: evm
+          - slug: doma
+            name: Doma
+            native_symbol: ETH
+            vm: evm
+          - slug: elysium
+            name: Elysium
+            native_symbol: HYPE
+            vm: evm
+          - slug: etherlink
+            name: Etherlink
+            native_symbol: XTZ
+            vm: evm
+          - slug: flare
+            name: Flare
+            native_symbol: FLR
+            vm: evm
+          - slug: flow-evm
+            name: Flow EVM
+            native_symbol: FLOW
+            vm: evm
+          - slug: fraxtal
+            name: Fraxtal
+            native_symbol: FRAX
+            vm: evm
+          - slug: fuse
+            name: FUSE
+            native_symbol: FUSE
+            vm: evm
+          - slug: gensyn
+            name: Gensyn
+            native_symbol: ETH
+            vm: evm
+          - slug: gnosis
+            name: Gnosis
+            native_symbol: xDAI
+            vm: evm
+          - slug: hemi
+            name: Hemi
+            native_symbol: ETH
+            vm: evm
+          - slug: hyperliquid
+            name: Hyperliquid
+            native_symbol: USDC
+            vm: evm
+          - slug: immutable-zkevm
+            name: Immutable zkEVM
+            native_symbol: IMX
+            vm: evm
+          - slug: injective
+            name: Injective
+            native_symbol: INJ
+            vm: evm
+          - slug: ink
+            name: Ink
+            native_symbol: ETH
+            vm: evm
+          - slug: kaia
+            name: Kaia
+            native_symbol: KAIA
+            vm: evm
+          - slug: katana
+            name: Katana
+            native_symbol: ETH
+            vm: evm
+          - slug: linea
+            name: Linea
+            native_symbol: ETH
+            vm: evm
+          - slug: manta-pacific
+            name: Manta Pacific
+            native_symbol: ETH
+            vm: evm
+          - slug: mantle
+            name: Mantle
+            native_symbol: MNT
+            vm: evm
+          - slug: megaeth
+            name: MegaETH
+            native_symbol: ETH
+            vm: evm
+          - slug: metis
+            name: Metis
+            native_symbol: METIS
+            vm: evm
+          - slug: mode
+            name: Mode
+            native_symbol: ETH
+            vm: evm
+          - slug: monad
+            name: Monad
+            native_symbol: MON
+            vm: evm
+          - slug: morph
+            name: Morph
+            native_symbol: ETH
+            vm: evm
+          - slug: mythos
+            name: Mythos
+            native_symbol: ETH
+            vm: evm
+          - slug: pharos-mainnet
+            name: Pharos Mainnet
+            native_symbol: PROS
+            vm: evm
+          - slug: plasma
+            name: Plasma
+            native_symbol: XPL
+            vm: evm
+          - slug: plume
+            name: Plume
+            native_symbol: PLUME
+            vm: evm
+          - slug: robinhood
+            name: Robinhood Chain
+            native_symbol: ETH
+            vm: evm
+          - slug: ronin
+            name: Ronin
+            native_symbol: RON
+            vm: evm
+          - slug: rootstock
+            name: Rootstock
+            native_symbol: RBTC
+            vm: evm
+          - slug: scroll
+            name: Scroll
+            native_symbol: ETH
+            vm: evm
+          - slug: sei
+            name: Sei
+            native_symbol: SEI
+            vm: evm
+          - slug: shape
+            name: Shape
+            native_symbol: ETH
+            vm: evm
+          - slug: somnia
+            name: Somnia
+            native_symbol: SOMI
+            vm: evm
+          - slug: soneium
+            name: Soneium
+            native_symbol: ETH
+            vm: evm
+          - slug: stable
+            name: Stable
+            native_symbol: gUSDT
+            vm: evm
+          - slug: telos
+            name: Telos
+            native_symbol: TLOS
+            vm: evm
+          - slug: tempo
+            name: Tempo
+            native_symbol: USD
+            vm: evm
+          - slug: tron
+            name: Tron
+            native_symbol: TRX
+            vm: tvm
+          - slug: unichain
+            name: Unichain
+            native_symbol: ETH
+            vm: evm
+          - slug: vana
+            name: Vana
+            native_symbol: VAN
+            vm: evm
+          - slug: viction
+            name: Viction
+            native_symbol: VIC
+            vm: evm
+          - slug: world-chain
+            name: World Chain
+            native_symbol: ETH
+            vm: evm
+          - slug: xlayer
+            name: X Layer
+            native_symbol: OKB
+            vm: evm
+          - slug: xdc
+            name: XDC
+            native_symbol: XDC
+            vm: evm
+          - slug: zircuit
+            name: Zircuit
+            native_symbol: ETH
+            vm: evm
+          - slug: zksync
+            name: zkSync Era
+            native_symbol: ETH
+            vm: evm
+          - slug: zora
+            name: Zora
+            native_symbol: ETH
+            vm: evm
+    description: List the chains LayerHop supports
+    status: success
+    elapsed_time: 0.5708842277526855
+  find_token_test:
+    input:
+      tool: find_token
+      tool_arguments:
+        chain: base
+        query: USDC
+    output:
+      data:
+        status: success
+        data:
+          chain: base
+          tokens:
+          - symbol: USDC
+            name: USD Coin
+            address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'
+            decimals: 6
+            price_usd: 0.9985137441
+            verified: true
+          - symbol: USDCx
+            name: Super USDC
+            address: '0xD04383398dD2426297da660F9CCA3d439AF9ce1b'
+            decimals: 18
+            price_usd: 0.4699083706
+            verified: true
+          - symbol: 3c-f
+            name: USDbC / axlUSDC / crvUSD
+            address: '0xA450487D8C8F355611EFF9553337BE67261Af26f'
+            decimals: 18
+            price_usd: 1.021111406356778
+            verified: true
+          - symbol: fUSDC
+            name: Fluid USD Coin
+            address: '0xf42f5795D9ac7e9D757dB633D693cD548Cfd9169'
+            decimals: 6
+            price_usd: 1.1454945821066198
+            verified: true
+          - symbol: pUSDC
+            name: pUSDC
+            address: '0x1401d1271C47648AC70cBcdfA3776D4A87CE006B'
+            decimals: 18
+            price_usd: 1.0439279194174151
+            verified: true
+          - symbol: sUSDC
+            name: sUSDC
+            address: '0x3128a0F7f0ea68E7B7c9B00AFa7E41045828e858'
+            decimals: 18
+            price_usd: 1.1181943461845274
+            verified: true
+          - symbol: sUSDC
+            name: sUSDC
+            address: '0x1C4a802FD6B591BB71dAA01D8335e43719048B24'
+            decimals: 6
+            price_usd: 0.1669924652
+            verified: true
+          - symbol: uUSDC
+            name: Universal USDC
+            address: '0xB7890CEE6CF4792cdCC13489D36D9d42726ab863'
+            decimals: 18
+            price_usd: 0.9446829085
+            verified: true
+          - symbol: agUSDC
+            name: AlphaGrowth Earn USDC
+            address: '0xC72F073A311e037d4bc909FedAE94De38494EE5b'
+            decimals: 6
+            price_usd: 1.029007709357708
+            verified: true
+          - symbol: apUSDC
+            name: Apostro USDC
+            address: '0x75e1A1f9535C01CDcE25E51ea4aFF0d171337E1F'
+            decimals: 18
+            price_usd: 1.0569552870485859
+            verified: true
+    description: Find USDC on Base
+    status: success
+    elapsed_time: 1.72725510597229
+  swap_quote_test:
+    input:
+      tool: get_swap_quote
+      tool_arguments:
+        src_chain: base
+        src_token: USDC
+        amount: '25'
+        dst_chain: arbitrum
+        dst_token: USDC
+        sender: '0x5aA3766604174ef85Fe7612611F30A11837231d7'
+    output:
+      data:
+        status: success
+        data:
+          send: 25 USDC on base
+          receive_token: USDC on arbitrum
+          best_route:
+            provider: across
+            amount_received: '24.963617'
+            minimum_received: '24.963617'
+            estimated_seconds: 0
+            fees:
+              ourFeeBps: 10
+              providerFeeUsd: 0.01142
+            expires_at: 1797725921
+          alternatives_count: 2
+          alternatives:
+          - provider: lifi
+            amount_received: '24.9125'
+            minimum_received: '24.9125'
+            estimated_seconds: 1080
+            fees:
+              ourFeeBps: 10
+              providerFeeUsd: 0.06242857142857143
+              gasUsd: 0.0035
+            expires_at: 1797725921
+          - provider: debridge
+            amount_received: '24.759792'
+            minimum_received: '24.759792'
+            estimated_seconds: 1
+            fees:
+              ourFeeBps: 10
+              providerFeeUsd: 0.01
+            expires_at: 1797725890
+          swap_link: https://layerhop.com/swap?srcChain=base&srcToken=USDC&dstChain=arbitrum&dstToken=USDC&amount=25
+          note: Quotes expire within about a minute and the amount received can be
+            as low as minimum_received. Sign only in your own wallet on layerhop.com.
+    description: Quote 25 USDC from Base to Arbitrum
+    status: success
+    elapsed_time: 3.6118509769439697
+  swap_link_test:
+    input:
+      tool: build_swap_link
+      tool_arguments:
+        src_chain: base
+        src_token: USDC
+        amount: '25'
+        dst_chain: arbitrum
+        dst_token: USDC
+    output:
+      data:
+        status: success
+        data:
+          swap_link: https://layerhop.com/swap?srcChain=base&srcToken=USDC&dstChain=arbitrum&dstToken=USDC&amount=25
+    description: Build a swap link for 25 USDC from Base to Arbitrum
+    status: success
+    elapsed_time: 5.5789947509765625e-05
