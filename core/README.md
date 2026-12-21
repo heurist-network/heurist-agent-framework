@@ -507,6 +507,14 @@ exa_client = SearchClient(
     rate_limit=1                # Optional: Rate limit in seconds (default: 1)
 )
 
+# Initialize search client with You.com (api_key is optional: falls back to YDC_API_KEY,
+# then to the keyless You.com MCP endpoint if neither is set)
+youcom_client = SearchClient(
+    client_type="youcom",       # Required: "firecrawl", "exa", "duckduckgo" or "youcom"
+    api_key="",                 # Optional: You.com API key
+    rate_limit=1                # Optional: Rate limit in seconds (default: 1)
+)
+
 # Execute search
 search_results = await firecrawl_client.search(
     query="Latest developments in AI",  # Required: Search query

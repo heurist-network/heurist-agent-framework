@@ -83,8 +83,11 @@ async def generate_feedback(query: str) -> List[str]:
             return []
 
 
-# Initialize SearchClient
-search_client = SearchClient(client_type="firecrawl", api_key=os.environ.get("FIRECRAWL_KEY", ""), rate_limit=1)
+# Initialize SearchClient (Firecrawl by default, set RESEARCH_SEARCH_PROVIDER=youcom to use You.com)
+if os.environ.get("RESEARCH_SEARCH_PROVIDER") == "youcom":
+    search_client = SearchClient(client_type="youcom", api_key=os.environ.get("YDC_API_KEY", ""), rate_limit=1)
+else:
+    search_client = SearchClient(client_type="firecrawl", api_key=os.environ.get("FIRECRAWL_KEY", ""), rate_limit=1)
 
 
 async def generate_serp_queries(
