@@ -323,6 +323,13 @@
       "address": "0x73AF3bcf944a6559933396c1577B257e2054D935"
     }
   },
+  "ProofOfStockAgent": {
+    "find_stock_token": {"query": "NVDA"},
+    "verify_stock_token": {"chain": "base", "address": "0xb20000000000000000000078ee7ce2fe4908108c"},
+    "get_stock_passport": {"chain": "base", "ticker": "NVDAc"},
+    "check_before_buy": {"chain": "base", "token": "0xb20000000000000000000078ee7ce2fe4908108c", "usd": 500},
+    "scan_wallet": {"wallet": "0xf8ff6f68a2801f89f5bf4cdb95dd6225528dda50", "chain": "base", "limit": 5}
+  },
   "PumpFunTokenAgent": {
     "query_latest_graduated_tokens": {
       "timeframe": 48
