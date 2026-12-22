@@ -1,0 +1,399 @@
+metadata:
+  agent: ProofOfStockAgent
+  test_file: proofofstock_agent.py
+  timestamp: '2026-12-22T19:16:39.116841'
+  total_tests: 7
+  passed: 7
+  failed: 0
+results:
+  find_by_ticker:
+    input:
+      tool: find_stock_token
+      tool_arguments:
+        query: NVDA
+    output:
+      data:
+        status: success
+        data:
+          match: exact
+          matches:
+          - chain: base
+            issuer: coinbase
+            symbol: NVDAc
+            name: NVIDIA Corporation
+            address: '0xb20000000000000000000078ee7ce2fe4908108c'
+            isin: US67066G1040
+            match_quality: exact
+            has_reference_price: true
+            minted: true
+          - chain: robinhood
+            issuer: robinhood
+            symbol: NVDA
+            name: NVIDIA • Robinhood Token
+            address: '0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec'
+            isin: US67066G1040
+            match_quality: exact
+            has_reference_price: true
+            minted: null
+          more: 0
+          impostor_matches:
+          - chain: base
+            address: '0xbd38ef80e85c6bd4a09870b327dbab06e0a22c1b'
+            imitates_symbol: NVDAc
+          - chain: robinhood
+            address: '0x0236f971a61f62971df26566e4c458e3f466cccc'
+            imitates_symbol: NVDA
+          - chain: robinhood
+            address: '0x3c3f933f4fe67e05042fe81e9f9b8f4f423f0681'
+            imitates_symbol: NVDA
+          - chain: robinhood
+            address: '0x3becc4f5ba08a52034f2bcee29647a26065182da'
+            imitates_symbol: NVDA
+          - chain: robinhood
+            address: '0x99aabca88dd667d8f7d7ffafb57124e6973d1e18'
+            imitates_symbol: NVDA
+          coverage_verdict: definite
+          code: issuer_listed
+          action: buy_ok
+          missing: []
+          next:
+          - action: call_again_with_address
+            tool: check_before_buy
+            candidates:
+            - '0xb20000000000000000000078ee7ce2fe4908108c'
+            - '0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec'
+    description: 'Direct tool call: issuer-listed NVDA tokens on both chains'
+    status: success
+    elapsed_time: 0.4317443370819092
+  verify_listed_base:
+    input:
+      tool: verify_stock_token
+      tool_arguments:
+        chain: base
+        address: '0xb20000000000000000000078ee7ce2fe4908108c'
+    output:
+      data:
+        status: success
+        data:
+          listed: true
+          code: issuer_listed
+          action: buy_ok
+          chain: base
+          address: '0xb20000000000000000000078ee7ce2fe4908108c'
+          issuer: coinbase
+          symbol: NVDAc
+          name: NVIDIA Corporation
+          isin: US67066G1040
+          coverage_verdict: definite
+          checked_issuers:
+          - coinbase
+          - dinari
+          valid_until: '2026-12-22T16:21:32.544Z'
+          passport: https://proofofstock.com/?chain=base&address=0xb20000000000000000000078ee7ce2fe4908108c
+          next:
+          - action: decide_with_check_before_buy
+            tool: check_before_buy
+            address: '0xb20000000000000000000078ee7ce2fe4908108c'
+            args:
+              chain: base
+              token: '0xb20000000000000000000078ee7ce2fe4908108c'
+          list_proof:
+            issuer: coinbase
+            source: https://api.coinbase.com/v1/tokenized-stocks?page_size=500
+            addresses_sha256: e454389c22efd6a08f831507f9a0dbd30d02fbc9d68e4c61586c1633baade086
+            read_at: '2026-12-22T16:14:14.436Z'
+            list_url: https://proofofstock.com/api/list/4431078e1279b6af018a0013545cd81637a15130b1e46c686cc38ad0d3590898
+    description: 'Direct tool call: verify the issuer''s NVDAc contract on Base'
+    status: success
+    elapsed_time: 0.11694860458374023
+  verify_unknown_address:
+    input:
+      tool: verify_stock_token
+      tool_arguments:
+        chain: base
+        address: '0x000000000000000000000000000000000000dead'
+    output:
+      data:
+        status: success
+        data:
+          listed: false
+          code: not_listed
+          action: do_not_buy
+          chain: base
+          address: '0x000000000000000000000000000000000000dead'
+          coverage_verdict: definite
+          checked_issuers:
+          - coinbase
+          - dinari
+          valid_until: '2026-12-22T16:21:33.673Z'
+          passport: https://proofofstock.com/?chain=base&address=0x000000000000000000000000000000000000dead
+          next: []
+          list_proof:
+            issuer: coinbase
+            source: https://api.coinbase.com/v1/tokenized-stocks?page_size=500
+            addresses_sha256: e454389c22efd6a08f831507f9a0dbd30d02fbc9d68e4c61586c1633baade086
+            read_at: '2026-12-22T16:14:14.436Z'
+            list_url: https://proofofstock.com/api/list/4431078e1279b6af018a0013545cd81637a15130b1e46c686cc38ad0d3590898
+    description: 'Direct tool call: an address not on the issuer''s list'
+    status: success
+    elapsed_time: 0.12250804901123047
+  passport_by_ticker:
+    input:
+      tool: get_stock_passport
+      tool_arguments:
+        chain: base
+        ticker: NVDAc
+    output:
+      data:
+        status: success
+        data:
+          code: issuer_listed
+          action: buy_ok
+          chain: base
+          address: '0xb20000000000000000000078ee7ce2fe4908108c'
+          in_registry: true
+          identity:
+            symbol: NVDAc
+            name: NVIDIA Corporation
+          issuer:
+            name: coinbase
+            symbol: NVDAc
+            token_name: NVIDIA Corporation
+            isin: US67066G1040
+            minted: true
+            minted_basis: reported
+            multiplier: 1.0005379395763694
+            multiplier_pending: null
+            multiplier_pending_at: null
+            paused: []
+            rights: set by the issuer's prospectus, not by the token contract
+          reference:
+            kind: nav_total_return
+            price_usd: 135.28773749
+            updated_at: '2026-12-22T16:13:07.000Z'
+            age_s: 208
+            halted: null
+            bid: null
+            ask: null
+            spread: null
+            read_from: issuer_list
+          market_now:
+            session: regular
+            reason: regular
+            holiday: null
+            early_close: false
+          coverage_verdict: definite
+          checked_issuers:
+          - coinbase
+          not_trading_signal: true
+          valid_until: '2026-12-22T16:21:34.803Z'
+          links:
+            dex: https://www.geckoterminal.com/base/pools/0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec
+            explorer: https://basescan.org/token/0xb20000000000000000000078ee7ce2fe4908108c
+          next:
+          - action: decide_with_check_before_buy
+            tool: check_before_buy
+            address: '0xb20000000000000000000078ee7ce2fe4908108c'
+            args:
+              chain: base
+              token: '0xb20000000000000000000078ee7ce2fe4908108c'
+          latest:
+            observed_at: '2026-12-22T16:07:44.874Z'
+            dex_price_usd: 135.7159613980165
+            dex_pool: '0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec'
+            premium: -0.002404988838315192
+            age_s: 530
+          liquidity:
+            deepest_pool_usd: 1918274.028354
+            thin: false
+            thin_below_usd: 50000
+          transfers:
+            state: open
+            ordinary_wallet:
+              send: true
+              receive: true
+            checked_at: '2026-12-22T16:12:57.000Z'
+          list_proof:
+            issuer: coinbase
+            source: https://api.coinbase.com/v1/tokenized-stocks?page_size=500
+            addresses_sha256: e454389c22efd6a08f831507f9a0dbd30d02fbc9d68e4c61586c1633baade086
+            read_at: '2026-12-22T16:14:14.436Z'
+            list_url: https://proofofstock.com/api/list/4431078e1279b6af018a0013545cd81637a15130b1e46c686cc38ad0d3590898
+    description: 'Direct tool call: passport by the issuer''s exact ticker'
+    status: success
+    elapsed_time: 0.14240312576293945
+  check_before_buy:
+    input:
+      tool: check_before_buy
+      tool_arguments:
+        chain: base
+        token: '0xb20000000000000000000078ee7ce2fe4908108c'
+        usd: 500
+        max_premium: 0.02
+    output:
+      data:
+        status: success
+        data:
+          decision: unknown
+          code: buy_unverified
+          action: ask_human
+          summary: 'UNKNOWN for $500.00 of NVDAc (issuer-listed) on Base: no rule
+            failed, but trading_not_halted and multiplier_not_pending rest on nothing
+            to read (Coinbase publishes no halt and no pending multiplier), and strict
+            is on by default on Base. Asking again will not change it: it is your
+            human''s choice, no buy, or policy.strict: false, the weaker check under
+            which they hold as not_reported. No evidence, no allow. Under this policy,
+            at the times its evidence states; not advice.'
+          chain: base
+          token: '0xb20000000000000000000078ee7ce2fe4908108c'
+          symbol: NVDAc
+          issuer: Coinbase
+          usd: 500
+          failed: []
+          unchecked:
+          - trading_not_halted
+          - multiplier_not_pending
+          unverified_rules: []
+          quote:
+            source: aerodrome
+            quoted_at: '2026-12-22T16:16:36.165Z'
+            block:
+              number: 73829100
+              hash: '0x69f7a01d286369616b0ae3ea51c9673fb24d413c5a42bd2cc39cd6b10bec517f'
+            valid_for_s: 14
+            tokens_out: 3.69455338
+            effective_price_usd: 135.33435535312256
+            min_received: 3.67608061
+            slippage_bps: 50
+          policy:
+            max_premium: 0.02
+            max_reference_age_s: 3600
+            min_liquidity_usd: 50000
+            max_price_impact: 0.02
+            require_dry_run: false
+            multiplier_not_pending: true
+            pool_not_drained_24h: true
+            strict: true
+          valid_until: '2026-12-22T16:16:51.165Z'
+          disclaimer: allow means each enforced rule of this policy held at the time
+            its evidence states. It is not investment advice.
+          links:
+            simulate: https://proofofstock.com/api/simulate?chain=base&token=0xb20000000000000000000078ee7ce2fe4908108c&usd=500
+            passport: https://proofofstock.com/api/passport?chain=base&address=0xb20000000000000000000078ee7ce2fe4908108c
+            docs: https://proofofstock.com/docs/how-to/check-before-buy.md
+          next:
+          - action: ask_human
+            note: 'Asking again does not clear a rule strict refused: its source publishes
+              nothing. Your human decides: no buy, or, on their word only, the weaker
+              check (check_before_buy with policy.strict false).'
+          rules:
+          - rule: issuer_listed
+            ok: true
+            value: true
+            basis: checked
+          - rule: not_lookalike
+            ok: true
+            value: true
+            basis: checked
+          - rule: trading_not_halted
+            value: not_reported
+            reason: no_source
+            basis: not_reported
+          - rule: max_premium
+            ok: true
+            value: 0.0003445830641228831
+            limit: 0.02
+            basis: checked
+          - rule: max_reference_age
+            ok: true
+            value: 210
+            limit: 3600
+            basis: checked
+          - rule: min_liquidity
+            ok: true
+            value: 1918274.028354
+            limit: 50000
+            basis: checked
+          - rule: simulated_buy
+            ok: true
+            value: quoted
+            limit: a fit quote whose sell-back returns at least 90% of the input
+            basis: quote_only
+          - rule: max_price_impact
+            ok: true
+            value: 0.0003564183389999087
+            limit: 0.02
+            basis: checked
+          - rule: transfers_allow_buyer
+            ok: true
+            value: open
+            basis: checked
+          - rule: multiplier_not_pending
+            value: not_reported
+            reason: no_source
+            basis: not_reported
+          - rule: pool_not_drained_24h
+            ok: true
+            value: 0
+            limit: 86400
+            basis: checked
+          list_proof:
+            issuer: coinbase
+            source: https://api.coinbase.com/v1/tokenized-stocks?page_size=500
+            addresses_sha256: e454389c22efd6a08f831507f9a0dbd30d02fbc9d68e4c61586c1633baade086
+            read_at: '2026-12-22T16:14:14.436Z'
+            list_url: https://proofofstock.com/api/list/4431078e1279b6af018a0013545cd81637a15130b1e46c686cc38ad0d3590898
+    description: 'Direct tool call: allow, deny or unknown for a $500 buy'
+    status: success
+    elapsed_time: 1.2933845520019531
+  scan_wallet:
+    input:
+      tool: scan_wallet
+      tool_arguments:
+        wallet: '0xf8ff6f68a2801f89f5bf4cdb95dd6225528dda50'
+        chain: base
+        limit: 5
+    output:
+      data:
+        status: success
+        data:
+          summary: This wallet holds none of the 2256 stock tokens and look-alikes
+            we know on the chains scanned; a token we have never seen, or a look-alike
+            flagged after this scan, is not read.
+          wallet_verdict: empty
+          complete: true
+          not_scanned: []
+          counts:
+            original: 0
+            lookalike: 0
+            unlisted: 0
+            unknown: 0
+            read: 2256
+            unread: 0
+            unread_lookalikes: 0
+          checked_at: '2026-12-22T16:16:39.130Z'
+          known_limit: 'Only tokens we know are read: every stock token on the issuers''
+            own lists and every look-alike we had flagged when the scan ran, on the
+            chains scanned, at one block. A token we have never seen, or a look-alike
+            flagged later, is not read, so "empty" and "clean" are about those tokens,
+            not the whole wallet. Each balance is the answer of that token''s own
+            contract: one that does not answer is counted as not read and makes the
+            verdict incomplete; one that answers falsely cannot be told from here.'
+          holdings_total: 0
+          holdings: []
+    description: 'Direct tool call: scan a wallet for look-alike stock tokens'
+    status: success
+    elapsed_time: 0.998098611831665
+  bad_chain:
+    input:
+      tool: verify_stock_token
+      tool_arguments:
+        chain: ethereum
+        address: '0xb20000000000000000000078ee7ce2fe4908108c'
+    output:
+      data:
+        status: error
+        error: chain must be 'base' or 'robinhood'
+    description: 'Direct tool call: unsupported chain is refused'
+    status: success
+    elapsed_time: 9.012222290039062e-05
